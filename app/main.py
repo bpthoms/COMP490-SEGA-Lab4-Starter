@@ -31,19 +31,19 @@ def list_products():
 
 @app.get('/inventory/value')
 def inventory_value():
-    return {'total_value': sum(p.price for p in products.values())}  # Defect: ignores quantity
+    return {'total_value': sum(p.price for p in products.values())}  
 
 @app.get('/products/{product_id}')
 def get_product(product_id: int):
-    return products[product_id]  # Defect: missing IDs trigger a server error
+    return products[product_id]
 
 @app.post('/products', status_code=201)
 def create_product(product: Product):
-    products[product.id] = product  # Defect: duplicate IDs overwrite records
+    products[product.id] = product  
     return product
 
 @app.patch('/products/{product_id}/stock')
 def adjust_stock(product_id: int, adjustment: StockAdjustment):
     product = products[product_id]
-    product.quantity += adjustment.change  # Defect: permits negative inventory
+    product.quantity += adjustment.change  
     return product
